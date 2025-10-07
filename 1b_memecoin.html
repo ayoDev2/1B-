@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>1B - The Number That Rules Solana</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #FFFFFF;
+            color: #000000;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-nav {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .hero-badge {
+            background: #000000;
+            color: #FFFFFF;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-size: clamp(5rem, 15vw, 12rem);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-weight: 400;
+            max-width: 700px;
+            line-height: 1.6;
+            opacity: 0.7;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            background: #000000;
+            color: #FFFFFF;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .chain-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #F5F5F5;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 2rem;
+        }
+
+        .section {
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            opacity: 0.6;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .contract-box {
+            background: #000000;
+            color: #FFFFFF;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contract-label {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .contract-address {
+            font-size: 1.1rem;
+            font-weight: 600;
+            word-break: break-all;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .verified-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-number {
+            font-size: 4rem;
+            font-weight: 300;
+            opacity: 0.3;
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .feature-text {
+            font-size: 1rem;
+            opacity: 0.6;
+            line-height: 1.6;
+        }
+
+        .cult-section {
+            background: #000000;
+            color: #FFFFFF;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .cult-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .cult-description {
+            font-size: 1.1rem;
+            opacity: 0.7;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+
+        .ecosystem {
+            background: #F5F5F5;
+            padding: 6rem 2rem;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 3rem auto 0;
+        }
+
+        .social-card {
+            background: #FFFFFF;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .social-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #000000;
+            color: #FFFFFF;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.95rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .footer-link:hover {
+            opacity: 1;
+        }
+
+        .copyright {
+            opacity: 0.4;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+        }
+
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .float-number {
+            position: absolute;
+            font-size: 15rem;
+            font-weight: 100;
+            opacity: 0.02;
+            animation: float 30s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(5deg); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .grid-3, .social-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-bg">
+        <div class="float-number" style="left: 10%; top: 15%; animation-delay: 0s;">1B</div>
+        <div class="float-number" style="right: 10%; top: 45%; animation-delay: 5s;">1B</div>
+        <div class="float-number" style="left: 15%; bottom: 20%; animation-delay: 10s;">1B</div>
+    </div>
+
+    <div class="container">
+        <nav>
+            <div class="logo-nav">1B</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#contract">Contract</a></li>
+                <li><a href="#join">Community</a></li>
+                <li><a href="#ecosystem">Ecosystem</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <section class="hero">
+        <div class="hero-badge">THE STANDARD</div>
+        <h1 class="hero-title">1B</h1>
+        <p class="hero-subtitle">The memecoin that embraces the universal constant. Built on the principle that every Solana token shares one truth: 1 billion.</p>
+        <button class="btn-primary">$1B</button>
+        <div class="chain-badge">
+            <span>⬡</span>
+            <span>Solana</span>
+        </div>
+    </section>
+
+    <section class="section" id="contract">
+        <div class="container">
+            <div class="contract-box">
+                <div class="contract-label">Contract Address</div>
+                <div class="contract-address">Coming Soon - The 1B Standard</div>
+                <div class="verified-badge">✓ Verified smart contract on Solana blockchain</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why 1B Matters</h2>
+                <p class="section-description">From zero, all possibilities emerge. From 1B, all Solana memecoins are born.</p>
+            </div>
+            <div class="grid-3">
+                <div class="feature-card">
+                    <div class="feature-number">01</div>
+                    <h3 class="feature-title">The Universal Supply</h3>
+                    <p class="feature-text">Every Solana memecoin trader knows it by heart. 1,000,000,000 tokens. The magic number that defines the ecosystem.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-number">02</div>
+                    <h3 class="feature-title">Pure Simplicity</h3>
+                    <p class="feature-text">No complex tokenomics. No confusing mechanics. Just the number that everyone understands and expects.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-number">03</div>
+                    <h3 class="feature-title">The Foundation</h3>
+                    <p class="feature-text">Dogs, cats, hats, bats—they all have 1B. Now 1B has itself. The meta-memecoin for the Solana generation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cult-section" id="join">
+        <div class="container">
+            <h2 class="cult-title">Join the 1B Movement</h2>
+            <p class="cult-description">Become part of the community that celebrates the number behind every moonshot, every degen trade, every Solana success story.</p>
+            <button class="btn-primary" style="background: #FFFFFF; color: #000000;">Join the Community</button>
+        </div>
+    </section>
+
+    <section class="ecosystem" id="ecosystem">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Ecosystem</h2>
+                <p class="section-description">Connect with 1B across multiple platforms</p>
+            </div>
+            <div class="social-grid">
+                <div class="social-card">
+                    <div class="social-icon">𝕏</div>
+                    <div class="social-name">Twitter</div>
+                </div>
+                <div class="social-card">
+                    <div class="social-icon">📱</div>
+                    <div class="social-name">Telegram</div>
+                </div>
+                <div class="social-card">
+                    <div class="social-icon">📊</div>
+                    <div class="social-name">DexScreener</div>
+                </div>
+                <div class="social-card">
+                    <div class="social-icon">🦎</div>
+                    <div class="social-name">CoinGecko</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">1B</div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Documentation</a>
+                <a href="#" class="footer-link">Twitter</a>
+                <a href="#" class="footer-link">Telegram</a>
+                <a href="#" class="footer-link">Contract</a>
+            </div>
+            <div class="copyright">© 2025 1B. The number that rules Solana. One billion times over.</div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .social-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
